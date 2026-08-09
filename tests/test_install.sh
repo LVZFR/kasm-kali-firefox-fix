@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 
+SCRIPT_DIR="$(CDPATH= cd "$(dirname "$0")" && pwd)"
+REPO_ROOT="$(dirname "$SCRIPT_DIR")"
+cd "$REPO_ROOT"
+
 ROOT="$(mktemp -d)"
 trap 'rm -rf "$ROOT"' EXIT HUP INT TERM
 HOME_DIR="$ROOT/home/kasm-user"
